@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bathtub Plumbing Guide • Waste • Vent • Water Sizing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .pipe { stroke: #3b82f6; stroke-width: 12; stroke-linecap: round; }
+    .trap { fill: #1e40af; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <nav class="bg-blue-900 text-white sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fa fa-faucet text-3xl"></i>
+        <h1 class="text-2xl font-bold">Bathtub Plumbing Guide</h1>
+      </div>
+      <div class="hidden md:flex gap-8 text-lg">
+        <a href="#waste" class="hover:text-blue-300">Waste & Trap</a>
+        <a href="#vent" class="hover:text-blue-300">Venting Methods</a>
+        <a href="#water" class="hover:text-blue-300">Water Supply</a>
+        <a href="#calc" class="hover:text-blue-300">Calculator</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h2 class="text-5xl font-bold mb-4">How to Plumb a Bathtub</h2>
+      <p class="text-xl max-w-2xl mx-auto">Clear explanations + diagrams of drain, trap, vent options, and water supply sizing (2026 codes reference)</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="#vent" class="bg-white text-blue-900 px-8 py-3 rounded-full font-semibold hover:bg-blue-100">See Venting Methods</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DISCLAIMER -->
+  <div class="bg-amber-100 border-l-4 border-amber-500 p-4 max-w-4xl mx-auto mt-8">
+    <p class="font-medium">⚠️ Educational only. Always check your local plumbing code (IPC, UPC, or state amendments) and hire a licensed plumber for real installations.</p>
+  </div>
+
+  <!-- Waste & Trap Section -->
+  <section id="waste" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="text-4xl font-bold mb-8 text-center">1. Waste & Trap</h2>
+    <div class="grid md:grid-cols-2 gap-12">
+      <div>
+        <h3 class="text-2xl font-semibold mb-4">Standard Bathtub Drain</h3>
+        <ul class="space-y-4 text-lg">
+          <li><strong>Drain pipe size:</strong> 1½" (most common) or 2"</li>
+          <li><strong>Trap:</strong> P-trap only (S-trap is prohibited in most codes)</li>
+          <li><strong>Trap arm (distance from trap weir to vent):</strong> Limited by code (see calculator)</li>
+          <li><strong>Overflow:</strong> Tub usually has built-in overflow that connects to the drain</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://www.arcsite.com/template/bathroom-drain-vent-layout" alt="Bathroom drain and vent layout" class="rounded-xl shadow-xl w-full">
+        <p class="text-sm text-gray-500 mt-2 text-center">Typical bathroom drain/vent layout (red = drain, blue = vent)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Venting Methods -->
+  <section id="vent" class="bg-white py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-10 text-center">2. Venting Methods for a Bathtub</h2>
+
+      <!-- Tabs -->
+      <div class="flex border-b mb-8">
+        <button onclick="showTab(0)" class="tab-btn active px-6 py-3 font-semibold border-b-4 border-blue-600">Individual Vent</button>
+        <button onclick="showTab(1)" class="tab-btn px-6 py-3 font-semibold">Common / Wet Vent</button>
+        <button onclick="showTab(2)" class="tab-btn px-6 py-3 font-semibold">Air Admittance Valve (AAV)</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div id="tab0" class="tab-content">
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+            <p class="text-lg">Each fixture gets its own dedicated vent pipe that runs to the main stack or roof.</p>
+            <p class="mt-4 text-lg">Most reliable but requires more pipe and roof penetrations.</p>
+          </div>
+          <div>
+            <img src="https://www.hammerpedia.com/wp-content/uploads/2021/08/no-tub-vent.png" alt="Individual vent example" class="rounded-xl shadow-xl">
+          </div>
+        </div>
+      </div>
+
+      <div id="tab1" class="tab-content hidden">
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+            <h3 class="font-semibold text-xl mb-3">Wet Vent (very common for bathrooms)</h3>
+            <p class="text-lg">The tub drain is vented by the lavatory drain (or vice-versa). The section of pipe that carries waste from one fixture and vents another is the “wet vent”.</p>
+            <p class="mt-4 font-medium">IPC allows up to two bathroom groups on a horizontal wet vent.</p>
+          </div>
+          <div>
+            <img src="https://up.codes/viewer/image/single-bathroom-groups" alt="Horizontal wet vent diagram" class="rounded-xl shadow-xl">
+          </div>
+        </div>
+      </div>
+
+      <div id="tab2" class="tab-content hidden">
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+            <h3 class="font-semibold text-xl mb-3">Air Admittance Valve (AAV)</h3>
+            <p class="text-lg">A mechanical one-way valve that lets air in when negative pressure occurs. No roof penetration needed.</p>
+            <p class="mt-4">Must be installed ≥6" above the flood rim of the highest fixture it serves (check local code — not allowed everywhere).</p>
+          </div>
+          <div>
+            <img src="https://www.pinterest.com/pin/how-to-add-aav-air-admittance-valve--680676931197561043/" alt="AAV installation" class="rounded-xl shadow-xl">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Water Supply -->
+  <section id="water" class="max-w-6xl mx-auto px-6 py-16 bg-gray-100">
+    <h2 class="text-4xl font-bold mb-8 text-center">3. Water Supply Sizing</h2>
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-white p-8 rounded-2xl shadow">
+        <h3 class="text-2xl font-semibold mb-6">Standard Bathtub Requirements</h3>
+        <table class="w-full text-left border-collapse">
+          <tr class="border-b"><td class="py-3 font-medium">Minimum fixture branch pipe</td><td class="py-3">½" hot and cold (copper, PEX, etc.)</td></tr>
+          <tr class="border-b"><td class="py-3 font-medium">Water Supply Fixture Units (WSFU) – private</td><td class="py-3">4.0 WSFU</td></tr>
+          <tr><td class="py-3 font-medium">Typical fill valve</td><td class="py-3">½" or ¾" bathtub spout/fill valve</td></tr>
+        </table>
+        <p class="mt-6 text-sm text-gray-600">For a single tub in a house, ½" supplies are almost always sufficient. Larger homes use WSFU tables to size the main lines.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calc" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="text-4xl font-bold mb-8 text-center">Interactive Calculator</h2>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- Trap Arm Calculator -->
+      <div class="bg-white p-8 rounded-2xl shadow">
+        <h3 class="text-2xl font-semibold mb-6">Max Trap Arm Length (IPC Table 909.1)</h3>
+        <div class="space-y-6">
+          <div>
+            <label class="block text-sm font-medium mb-2">Trap size</label>
+            <select id="trapSize" class="w-full border rounded-lg p-3">
+              <option value="1.25">1¼"</option>
+              <option value="1.5" selected>1½"</option>
+              <option value="2">2"</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-2">Slope (inch per foot)</label>
+            <select id="slope" class="w-full border rounded-lg p-3">
+              <option value="0.25" selected>¼" per foot (standard)</option>
+              <option value="0.125">⅛" per foot</option>
+            </select>
+          </div>
+          <button onclick="calcTrap()" class="w-full bg-blue-600 text-white py-4 rounded-xl font-semibold hover:bg-blue-700">Calculate Max Distance</button>
+          <div id="trapResult" class="text-2xl font-bold text-center min-h-[60px]"></div>
+        </div>
+      </div>
+
+      <!-- Quick WSFU -->
+      <div class="bg-white p-8 rounded-2xl shadow">
+        <h3 class="text-2xl font-semibold mb-6">Bathroom WSFU Quick Estimate</h3>
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <span>Bathtub / Shower</span>
+            <span class="font-medium">4.0 WSFU</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span>Lavatory (sink)</span>
+            <span class="font-medium">1.0 WSFU</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span>Toilet (tank)</span>
+            <span class="font-medium">2.5–4.0 WSFU</span>
+          </div>
+          <hr>
+          <div class="text-xl font-bold text-center" id="totalWSFU">Total: 7.5 WSFU → ½" supplies fine</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-blue-950 text-white py-12 text-center">
+    <p>Built as a learning tool • Feb 2026 • Always verify with local authority having jurisdiction.</p>
+  </footer>
+
+  <script>
+    function showTab(n) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab'+n).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'border-b-4', 'border-blue-600'));
+      document.querySelectorAll('.tab-btn')[n].classList.add('active', 'border-b-4', 'border-blue-600');
+    }
+
+    function calcTrap() {
+      const size = document.getElementById('trapSize').value;
+      const slope = document.getElementById('slope').value;
+      let dist = 6;
+      if (size === "1.25") dist = 5;
+      if (size === "2") dist = 8;
+      if (slope === "0.125") dist = Math.floor(dist * 1.5);
+      document.getElementById('trapResult').innerHTML = `Maximum trap arm length: <span class="text-blue-600">${dist} feet</span>`;
+    }
+
+    // Tailwind script already loaded
+    showTab(0);
+  </script>
+</body>
+</html>
